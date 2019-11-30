@@ -35,24 +35,37 @@ Algorytm w całości realizowany jest w programie napisanym w skrypcie: `proj1.p
 ### Algorytm wyznaczania położenia nadgarstka, z którego możliwe jest chwycenie/odłożenie przedmiotu.
 Algorytm musi uwzględniać to, że przedmiot (mimo, że w zadaniu jest symetryczny wokół osi Z) ma jedynie stałą orientację wzdłuż osi Z - puszka stoi. Może ona być obrócona albo nie znajdować się na środku stołu. Z tego powodu chwytak w trybie `cart_imp` nie może jako położenia końcowego przyjąć po prostu położenia puszki. Sytuacja wygląda analogicznie z położeniem chwytaka przed odłożeniem puszki - należy uwzględnić możliwość obrotu stołu wokół osi Z. Dodatkowo w trybie `cart_imp` można zadawać położenia nadgarstka (tj. układu `right_arm_7_link`), a nie samego chwytaka. To przesunięcie również musi zostać uwzględnione w wykorzystywanym algorytmie.
 
-Wyznaczenie położenia chwytaka sprowadza się do wyznaczenia jego pozycji: x, y, z oraz orientacji: kątów r,p,y.
+Wyznaczenie położenia chwytaka sprowadza się do wyznaczenia jego pozycji: **x, y, z** oraz orientacji: kątów **r,p,y**.
 Zacznijmy od parametrów, które nie muszą być wyznaczane:
-* współrzędna z ustalana jest na podstawie pozycji puszki - nadgarstek musi znajdować się 0.1 powyżej pozycji puszki w osi z, aby nie zahaczać o stół. Wartość 0.1 dobrana została eksperymentalnie.
-* kąty r oraz p muszą być ustawione na 0, gdyż chcemy ściskać puszkę w osi prostopadłej do osi z
-* kąt y jesteśmy w stanie wyznaczyć znając odległości a oraz b (odległości wzdłóż osi X oraz Y) między pozycjami nadgarstka oraz puszki. Kąt y będzie rozwiązaniem funkcji _arctg(b/a)_ w programie użyto funkcji atan2, aby otrzymać wyniki z zakresu -180st; 180st.
+* współrzędna z ustalana jest na podstawie pozycji puszki - nadgarstek musi znajdować się o **0.1** powyżej środka puszki w osi Z, aby nie zahaczać o stół. Wartość **0.1** dobrana została eksperymentalnie.
+* **kąt r** oraz **kąt p** muszą być ustawione na **0**, gdyż chcemy ściskać puszkę w osi prostopadłej do osi Z
+* **kąt y** jesteśmy w stanie wyznaczyć znając odległości **a** oraz **b** (odległości wzdłóż osi X oraz Y) między pozycjami nadgarstka oraz puszki. Kąt y będzie rozwiązaniem funkcji _arctg(b/a)_ w programie użyto funkcji _atan2_, aby otrzymać wyniki z zakresu -180st; 180st.
 ![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Puszkav2.JPG)
 
 Czerwony punkt - pozycja nadgarstka, kąt alfa - szukany kąt y.
-* Współrzędne x i y należy wyznaczyć w taki sposób, aby nadgarstek znajdował się na prostej łączącej początkowe położenie nadgarstka i puszki, ale oddalony o 0.23 (wartość dobrana eksperymentalnie, umożliwia chwycenie obiektu, nie dotykając go uprzednio). Należy wyznaczyć zatem korekcję dx oraz dy - o ile należy zmienić zadane współrzędne, aby były one adekwatne dla nadgarstka a nie chwytaka. Przykład wyznaczenia korekcji w osi x ilustruje poniższy układ:
+* Współrzędne końcowe nadgarstka **xk** i **yk** należy wyznaczyć w taki sposób, aby nadgarstek znajdował się na prostej łączącej początkowe położenie nadgarstka i puszki, ale oddalony o **0.23** (wartość dobrana eksperymentalnie, umożliwia chwycenie obiektu, nie dotykając go uprzednio). Należy wyznaczyć zatem korekcję **dx** oraz **dy** - o ile należy zmienić zadane współrzędne, aby były one adekwatne dla nadgarstka a nie chwytaka. Przykład wyznaczenia korekcji w osi X ilustruje poniższy układ:
 
 ![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/korekcja.JPG)
 
-Widać zatem, że korekcję da łatwo wyznaczyć ze wzoru: da=0.23*cos(y), gdzie y to wyznaczony powyżej kąt. Analogicznie dla korekcji współrzędnej y, db=0.23*sin(y). Ostatecznie współrzędne końcowe xk, yk nadgarstka wyznaczane są ze wzorów: 
-1. xk = xp+a-da
-2. yk = yp+b-db<br/>
-xp, yp - początkowe współrzędne pozycji nadgarstka<br/>
-a, b - odległości wzdłóż osi X i Y<br/>
-da, db - korekcje wprowadzone ze względu na niezerową odległość chwytaka od nadgarstka
+Widać zatem, że korekcję da łatwo wyznaczyć ze wzoru: **da=0.23*cos(y)**, gdzie y to wyznaczony powyżej kąt. Analogicznie dla korekcji współrzędnej **y**, **db=0.23*sin(y)**. Ostatecznie współrzędne końcowe **xk**, **yk** nadgarstka wyznaczane są ze wzorów: 
+1. **xk = xp+a-da**
+2. **yk = yp+b-db**<br/>
+**xp, yp** - początkowe współrzędne pozycji nadgarstka<br/>
+**a, b** - odległości wzdłóż osi X i Y<br/>
+**da, db** - korekcje wprowadzone ze względu na niezerową odległość chwytaka od nadgarstka
 
+Dodatkowo należy uwzględnić to, że odczytywane położenia (`Tf`) publikowane przez _Gazebo_ informują o geometrycznym środku puszki, ale w przypadku stołów współrzędna z=0, więc punkt znajduje się na podłożu pod środkiem stołu.
 
-
+Funkcja wyliczająca położenie końcowe nadgarstka:
+```
+def calculate_tf_dest(Tf_object, correction):
+    tool_tf = velma.getTf("B", "Tr")
+    tool_tf.p[2] = Tf_object.p[2]
+    tf_diff = PyKDL.diff(tool_tf, Tf_object, 1.0)
+    alpha = math.atan2(tf_diff.vel[1], tf_diff.vel[0])
+    print tf_diff.vel
+    tf_diff.vel[0] -= TOOL_DIST*math.cos(alpha)
+    tf_diff.vel[1] -= TOOL_DIST*math.sin(alpha)
+    return PyKDL.Frame(PyKDL.Rotation.RPY(0.0, 0.0, alpha), tool_tf.p+tf_diff.vel+correction)
+```
+Hello
