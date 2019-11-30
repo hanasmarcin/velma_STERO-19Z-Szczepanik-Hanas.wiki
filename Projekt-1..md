@@ -9,5 +9,50 @@ Dodatkowe założenia:
 
 ## Realizacja projektu:
 ### Stworzony świat:
-Świat został stworzony poprzez edycję istniejącego już świata `cabinet.world`. Została z niego usunięta szafka, dodano słoik i nieznacznie zmieniono położenie stołu i półki na książki. Zapisano go pod nazwą `tables.world`. Przed rozpoczęciem pracy nad projektem stworzono mapy (korzystając ze skryptu z Laboratorium 1. cz. 2 - `lab1_2.py`) - tables.ot i tables.bt, które będą wykorzystywane przez planer.
+Świat został stworzony poprzez edycję istniejącego już świata `cabinet.world`. Została z niego usunięta szafka, dodano słoik i nieznacznie zmieniono położenie stołu i półki na książki. Zapisano go pod nazwą `tables.world`. Przed rozpoczęciem pracy nad projektem stworzono mapy (korzystając ze skryptu z Laboratorium 1. cz. 2 - `lab1_2.py`) - `tables.ot` i `tables.bt`, które będą wykorzystywane przez planer.
 ### Algorytm realizowany w programie:
+Algorytm w całości realizowany jest w programie napisanym w skrypcie: `proj1.py`.
+1. Inicjalizacja interfejsu _Velmy_
+2. Wczytanie położeń (`Tf`) obiektów - _jar_, _table1_ i _table2_
+3. Inicjalizacja _Velmy_
+4. Inicjalizacja planera
+5. Przełączenie w tryb `jnt_imp`
+6. Zamknięcie palców prawego i lewego chwytaka - ułatwia to planowanie trajektorii przez planer
+7. Zaplanowanie i wykonanie ścieżki do pozycji startowej - z której możliwe jest przejście na `cart_imp` i chwycenie przedmiotu.
+8. Otwarcie chwytaka, którym ma zostać złapany przedmiot.
+9. Przełączenie w tryb `cart_imp`
+10. Wczytanie położenia nadgarstka (tj. układu `right_arm_7_link`).
+11. Wyliczenie położenia nadgarstka, w którym może nastąpić chwyt. Wyliczenie odbywa się na podstawie położenia nadgarstka oraz położenia słoika (tj. _object1_).
+12. Ruch nadgarstka w wyznaczone położenie.
+13. Chwyt przedmiotu i podniesienie go (w trybie `cart_imp`).
+14. Przełączenie w tryb `jnt_imp`.
+15. Zaplanowanie i wykonanie ścieżki do pozycji końcowej - z której możliwe jest przejście na `cart_imp` i odłożenie przedmiotu.
+16. Przełączenie w tryb `cart_imp`.
+17. Wczytanie położenia nadgarstka (tj. układu `right_arm_7_link`).
+18. Wyliczenie położenia nadgarstka, w którym może nastąpić odłożenie przedmiotu. Wyliczenie odbywa się na podstawie położenia nadgarstka oraz położenia środka stołu (tj. _table2_).
+19. Odłożenie przedmiotu.
+20. Odsunięcie chwytaka od przedmiotu.
+### Algorytm wyznaczania położenia nadgarstka, z którego możliwe jest chwycenie/odłożenie przedmiotu.
+Algorytm musi uwzględniać to, że przedmiot (mimo, że w zadaniu jest symetryczny wokół osi Z) ma jedynie stałą orientację wzdłuż osi Z - puszka stoi). Może ona być obrócona albo nie stać na środku stołu. Z tego powodu chwytak w trybie `cart_imp` nie może jako położenia końcowego przyjąć po prostu położenia puszki. Sytuacja wygląda analogicznie z położeniem chwytaka przed odłożeniem puszki - należy uwzględnić możliwość obrotu stołu wokół osi Z. Dodatkowo w trybie `cart_imp` można zadawać położenia nadgarstka (tj. układu `right_arm_7_link`), a nie samego chwytaka. To przesunięcie również musi zostać uwzględnione w wykorzystywanym algorytmie.
+
+Wyznaczenie położenia chwytaka sprowadza się do wyznaczenia jego pozycji: x, y, z oraz orientacji: kątów r,p,y.
+Zacznijmy od parametrów, które nie muszą być wyznaczane:
+* współrzędna z ustalana jest na podstawie pozycji puszki - nadgarstek musi znajdować się 0.1 powyżej pozycji puszki w osi z, aby nie zahaczać o stół. Wartość 0.1 dobrana została eksperymentalnie.
+* kąty r oraz p muszą być ustawione na 0, gdyż chcemy ściskać puszkę w osi prostopadłej do osi z
+* kąt y jesteśmy w stanie wyznaczyć znając odległości a oraz b (odległości wzdłóż osi X oraz Y) między pozycjami nadgarstka oraz puszki. Kąt y będzie rozwiązaniem funkcji _arctg(b/a)_ w programie użyto funkcji atan2, aby otrzymać wyniki z zakresu -180st; 180st.
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Puszkav2.JPG)
+
+Czerwony punkt - pozycja nadgarstka, kąt alfa - szukany kąt y.
+* Współrzędne x i y należy wyznaczyć w taki sposób, aby nadgarstek znajdował się na prostej łączącej początkowe położenie nadgarstka i puszki, ale oddalony o 0.23 (wartość dobrana eksperymentalnie, umożliwia chwycenie obiektu, nie dotykając go uprzednio). Należy wyznaczyć zatem korekcję dx oraz dy - o ile należy zmienić zadane współrzędne, aby były one adekwatne dla nadgarstka a nie chwytaka. Przykład wyznaczenia korekcji w osi x ilustruje poniższy układ:
+
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/korekcja.JPG)
+
+Widać zatem, że korekcję da łatwo wyznaczyć ze wzoru: da=0.23*cos(y), gdzie y to wyznaczony powyżej kąt. Analogicznie dla korekcji współrzędnej y, db=0.23*sin(y). Ostatecznie współrzędne końcowe xk, yk nadgarstka wyznaczane są ze wzorów: 
+1. xk = xp+a-da
+2. yk = yp+b-db<br/>
+xp, yp - początkowe współrzędne pozycji nadgarstka<br/>
+a, b - odległości wzdłóż osi X i Y<br/>
+da, db - korekcje wprowadzone ze względu na niezerową odległość chwytaka od nadgarstka
+
+
+
