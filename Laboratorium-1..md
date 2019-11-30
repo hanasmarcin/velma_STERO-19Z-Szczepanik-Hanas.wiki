@@ -13,13 +13,13 @@ Algorytm realizowany jest prze program w skrypcie `lab1_1.py`
 W kolejnych oknach terminala należy podać wywołania:
 * `roscore`
 * `roslaunch stero_velma velma_system_stero.launch`
-* `rosrun velma_task_cs_ros_interface initialize_robot`
+* `rosrun velma_task_cs_ros_interface initialize_robot` - inicjalizacja silników _Velmy_
 <br/> Należy odczekać aż powyższy program zostanie zrealizowany, zanim przejdzie się do kolejnego punktu.
 * `rosrun stero_velma lab1_1.py`
 
 Dodatkowo w celu wizualizacji w _RVIZ_:
 * `rosrun rcprg_ros_utils run_rviz.sh`
-* `roslaunch path_tf_vis path_tf_vis.launch frame_id:=right_arm_7_link `
+* `roslaunch path_tf_vis path_tf_vis.launch frame_id:=right_arm_7_link ` - wyświetlanie ścieżki ruchu danego członu
 ### Wizualizacja symulacji w _RVIZ_
 
 ## Część 2.
