@@ -40,12 +40,14 @@ Zacznijmy od parametrów, które nie muszą być wyznaczane:
 * współrzędna z ustalana jest na podstawie pozycji puszki - nadgarstek musi znajdować się o **0.1** powyżej środka puszki w osi Z, aby nie zahaczać o stół. Wartość **0.1** dobrana została eksperymentalnie.
 * **kąt r** oraz **kąt p** muszą być ustawione na **0**, gdyż chcemy ściskać puszkę w osi prostopadłej do osi Z
 * **kąt y** jesteśmy w stanie wyznaczyć znając odległości **a** oraz **b** (odległości wzdłóż osi X oraz Y) między pozycjami nadgarstka oraz puszki. Kąt y będzie rozwiązaniem funkcji _arctg(b/a)_ w programie użyto funkcji _atan2_, aby otrzymać wyniki z zakresu -180st; 180st.
-![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Puszkav2.JPG)
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Schemat2.PNG)
+
 
 Czerwony punkt - pozycja nadgarstka, kąt alfa - szukany kąt y.
 * Współrzędne końcowe nadgarstka **xk** i **yk** należy wyznaczyć w taki sposób, aby nadgarstek znajdował się na prostej łączącej początkowe położenie nadgarstka i puszki, ale oddalony o **0.23** (wartość dobrana eksperymentalnie, umożliwia chwycenie obiektu, nie dotykając go uprzednio). Należy wyznaczyć zatem korekcję **dx** oraz **dy** - o ile należy zmienić zadane współrzędne, aby były one adekwatne dla nadgarstka a nie chwytaka. Przykład wyznaczenia korekcji w osi X ilustruje poniższy układ:
 
-![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/korekcja.JPG)
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Schemat1.PNG)
+
 
 Widać zatem, że korekcję da łatwo wyznaczyć ze wzoru: **da=0.23*cos(y)**, gdzie y to wyznaczony powyżej kąt. Analogicznie dla korekcji współrzędnej **y**, **db=0.23*sin(y)**. Ostatecznie współrzędne końcowe **xk**, **yk** nadgarstka wyznaczane są ze wzorów: 
 1. **xk = xp+a-da**
