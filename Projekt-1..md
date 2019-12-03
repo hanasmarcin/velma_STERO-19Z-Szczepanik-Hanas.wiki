@@ -13,25 +13,25 @@ Dodatkowe założenia:
 ### Algorytm realizowany w programie:
 Algorytm w całości realizowany jest w programie napisanym w skrypcie: `proj1.py`.
 1. Inicjalizacja interfejsu _Velmy_
-2. Wczytanie położeń (`Tf`) obiektów - _jar_, _table1_ i _table2_
+2. Wczytanie położeń (`Tf`) obiektów - _object1 (jar)_, _table1 (table)_ i _table2 (bookshelf)_
 3. Inicjalizacja _Velmy_
 4. Inicjalizacja planera
 5. Przełączenie w tryb `jnt_imp`
-6. Zamknięcie palców prawego i lewego chwytaka - ułatwia to planowanie trajektorii przez planer
-7. Zaplanowanie i wykonanie ścieżki do pozycji startowej - z której możliwe jest przejście na `cart_imp` i chwycenie przedmiotu.
+6. Zamknięcie palców lewego i prawego chwytaka - ułatwia to planowanie trajektorii przez planer
+7. Zaplanowanie i wykonanie ścieżki do pozycji startowej (podanej w formie nastaw stawów), z której możliwe jest przejście do trybu `cart_imp` i zbliżenie się chwytaka do przedmiotu bez kolizji z otoczeniem.
 8. Otwarcie chwytaka, którym ma zostać złapany przedmiot.
 9. Przełączenie w tryb `cart_imp`
 10. Wczytanie położenia nadgarstka (tj. układu `right_arm_7_link`).
-11. Wyliczenie położenia nadgarstka, w którym może nastąpić chwyt. Wyliczenie odbywa się na podstawie położenia nadgarstka oraz położenia słoika (tj. _object1_).
+11. Wyliczenie położenia nadgarstka, w którym może nastąpić chwyt. Wyliczenie odbywa się na podstawie położenia nadgarstka oraz słoika (tj. _object1_).
 12. Ruch nadgarstka w wyznaczone położenie.
-13. Chwyt przedmiotu i podniesienie go (w trybie `cart_imp`).
+13. Chwyt przedmiotu i podniesienie go (w trybie `cart_imp`) - powrót do pozycji startowej z pkt. 7.
 14. Przełączenie w tryb `jnt_imp`.
-15. Zaplanowanie i wykonanie ścieżki do pozycji końcowej - z której możliwe jest przejście na `cart_imp` i odłożenie przedmiotu.
+15. Zaplanowanie i wykonanie ścieżki do pozycji końcowej (podanej w formie nastaw stawów) - z której możliwe jest przejście do trybu `cart_imp` i zbliżenie się chwytaka do miejsca odłożenia przedmiotu bez kolizji z otoczeniem.
 16. Przełączenie w tryb `cart_imp`.
 17. Wczytanie położenia nadgarstka (tj. układu `right_arm_7_link`).
 18. Wyliczenie położenia nadgarstka, w którym może nastąpić odłożenie przedmiotu. Wyliczenie odbywa się na podstawie położenia nadgarstka oraz położenia środka stołu (tj. _table2_).
-19. Odłożenie przedmiotu.
-20. Odsunięcie chwytaka od przedmiotu.
+19. Odłożenie przedmiotu - ruch nadgarstka w wyznaczone położenie i puszczenie przedmiotu chwytakiem.
+20. Odsunięcie chwytaka od przedmiotu do pozycji z pkt. 15.
 ### Algorytm wyznaczania położenia nadgarstka, z którego możliwe jest chwycenie/odłożenie przedmiotu.
 Algorytm musi uwzględniać to, że przedmiot (mimo, że w zadaniu jest symetryczny wokół osi Z) ma jedynie stałą orientację wzdłuż osi Z - puszka stoi. Może ona być obrócona albo nie znajdować się na środku stołu. Z tego powodu chwytak w trybie `cart_imp` nie może jako położenia końcowego przyjąć po prostu położenia puszki. Sytuacja wygląda analogicznie z położeniem chwytaka przed odłożeniem puszki - należy uwzględnić możliwość obrotu stołu wokół osi Z. Dodatkowo w trybie `cart_imp` można zadawać położenia nadgarstka (tj. układu `right_arm_7_link`), a nie samego chwytaka. To przesunięcie również musi zostać uwzględnione w wykorzystywanym algorytmie.
 
