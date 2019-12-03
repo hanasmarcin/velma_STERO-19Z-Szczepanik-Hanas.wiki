@@ -68,4 +68,7 @@ def calculate_tf_dest(Tf_object, correction):
     tf_diff.vel[1] -= TOOL_DIST*math.sin(alpha)
     return PyKDL.Frame(PyKDL.Rotation.RPY(0.0, 0.0, alpha), tool_tf.p+tf_diff.vel+correction)
 ```
+## Trudności napotkane podczas realizacji projektu:
+Robot nie zmieniał trybu pracy z `jnt_imp` na `cart_imp` - wynikało to z błędnie dobranej pozycji startowej robota - jedna z nastaw stawu była zbyt bliska wartości granicznej i zmiana trybu powodowała przejście robota do stanu idle. Problem rozwiązano, korygując pozycję startową tak, aby wartości nastaw były oddalone od wartości granicznych.
+
 Hello
