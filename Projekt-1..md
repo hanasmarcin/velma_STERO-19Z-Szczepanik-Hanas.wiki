@@ -10,6 +10,8 @@ Dodatkowe założenia:
 ## Realizacja projektu:
 ### Stworzony świat:
 Świat został stworzony poprzez edycję istniejącego już świata `cabinet.world`. Została z niego usunięta szafka, dodano słoik i nieznacznie zmieniono położenie stołu i półki na książki. Zapisano go pod nazwą `tables.world`. Przed rozpoczęciem pracy nad projektem stworzono mapy (korzystając ze skryptu z Laboratorium 1. cz. 2 - `lab1_2.py`) - `tables.ot` i `tables.bt`, które będą wykorzystywane przez planer.
+## Stworzona mapa
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Proj1_rviz.JPG)
 ### Algorytm realizowany w programie:
 Algorytm w całości realizowany jest w programie napisanym w skrypcie: `proj1.py`.
 1. Inicjalizacja interfejsu _Velmy_
@@ -18,19 +20,25 @@ Algorytm w całości realizowany jest w programie napisanym w skrypcie: `proj1.p
 4. Inicjalizacja planera
 5. Przełączenie w tryb `jnt_imp`
 6. Zamknięcie palców lewego i prawego chwytaka - ułatwia to planowanie trajektorii przez planer
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Proj1_start.JPG)
 7. Zaplanowanie i wykonanie ścieżki do pozycji startowej (podanej w formie nastaw stawów), z której możliwe jest przejście do trybu `cart_imp` i zbliżenie się chwytaka do przedmiotu bez kolizji z otoczeniem.
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Proj1_traj.JPG)
 8. Otwarcie chwytaka, którym ma zostać złapany przedmiot.
 9. Przełączenie w tryb `cart_imp`
 10. Wczytanie położenia nadgarstka (tj. układu `right_arm_7_link`).
 11. Wyliczenie położenia nadgarstka, w którym może nastąpić chwyt. Wyliczenie odbywa się na podstawie położenia nadgarstka oraz słoika (tj. _object1_).
 12. Ruch nadgarstka w wyznaczone położenie.
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Proj1_pose.JPG)
 13. Chwyt przedmiotu i podniesienie go (w trybie `cart_imp`) - powrót do pozycji startowej z pkt. 7.
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Proj1_chwyt.JPG)
 14. Przełączenie w tryb `jnt_imp`.
 15. Zaplanowanie i wykonanie ścieżki do pozycji końcowej (podanej w formie nastaw stawów) - z której możliwe jest przejście do trybu `cart_imp` i zbliżenie się chwytaka do miejsca odłożenia przedmiotu bez kolizji z otoczeniem.
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Proj1_traj2.JPG)
 16. Przełączenie w tryb `cart_imp`.
 17. Wczytanie położenia nadgarstka (tj. układu `right_arm_7_link`).
 18. Wyliczenie położenia nadgarstka, w którym może nastąpić odłożenie przedmiotu. Wyliczenie odbywa się na podstawie położenia nadgarstka oraz położenia środka stołu (tj. _table2_).
 19. Odłożenie przedmiotu - ruch nadgarstka w wyznaczone położenie i puszczenie przedmiotu chwytakiem.
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Proj1_puszcz.JPG)
 20. Odsunięcie chwytaka od przedmiotu do pozycji z pkt. 15.
 ### Algorytm wyznaczania położenia nadgarstka, z którego możliwe jest chwycenie/odłożenie przedmiotu.
 Algorytm musi uwzględniać to, że układ współrzędnych związanych z przedmiotem (symetrycznym względem osi Z) może mieć różne położenie w układzie nadrzędnym - stała jest jedynie orientacja wzdłuż osi Z - puszka stoi. Może ona być obrócona albo nie znajdować się na środku stołu. Z tego powodu chwytak w trybie `cart_imp` nie może jako położenie końcowe przyjąć po prostu położenia puszki. Sytuacja wygląda analogicznie z położeniem chwytaka przed odłożeniem puszki - należy uwzględnić możliwość obrotu stołu wokół osi Z. Dodatkowo w trybie `cart_imp` można zadawać położenia nadgarstka (tj. układu `right_arm_7_link`), a nie samego chwytaka. To przesunięcie również musi zostać uwzględnione w wykorzystywanym algorytmie.
@@ -70,7 +78,8 @@ def calculate_tf_dest(Tf_object, correction):
     tf_diff.vel[1] -= TOOL_DIST*math.sin(alpha)
     return PyKDL.Frame(PyKDL.Rotation.RPY(0.0, 0.0, alpha), tool_tf.p+tf_diff.vel+correction)
 ```
+
 ## Trudności napotkane podczas realizacji projektu:
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Przewrocony_sloik.JPG)
 Robot nie zmieniał trybu pracy z `jnt_imp` na `cart_imp` - wynikało to z błędnie dobranej pozycji startowej robota - jedna z nastaw stawu była zbyt bliska wartości granicznej i zmiana trybu powodowała przejście robota do stanu idle. Problem rozwiązano, korygując pozycję startową tak, aby wartości nastaw były oddalone od wartości granicznych.
 
-Hello
