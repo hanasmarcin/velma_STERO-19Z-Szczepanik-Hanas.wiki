@@ -21,6 +21,8 @@ Dodatkowo w celu wizualizacji w _RVIZ_:
 * `rosrun rcprg_ros_utils run_rviz.sh`
 * `roslaunch path_tf_vis path_tf_vis.launch frame_id:=right_arm_7_link ` - wyświetlanie ścieżki ruchu danego członu
 ### Wizualizacja symulacji w _RVIZ_
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Patk_Lab1_1.JPG)
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Path_Lab1_1v2.JPG)
 
 ## Część 2.
 ### Treść zadania:
@@ -65,3 +67,12 @@ Mapę można następnie wczytać na serwer map:
 * `rosrun octomap_server octomap_server_node moja_mapa.ot`
 
 ### Wizualizacja symulacji w _RVIZ_:
+Pozycja poczatkowa - zakryta mapa:
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Patk_Lab1_2.JPG)
+Mapa w trakcie odkrywania:
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Patk_Lab1_2v2.JPG)
+Mapa odkryta:
+![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Patk_Lab1_2v4.JPG)
+
+### Trudności napotkane podczas wykonywania zadania:
+Najwięcej czasu zajęło nam znalezienie błędu, który polegał na podawaniu argumentu 0 jako pierwszego parametru listy czasów w zadawanej trajektorii (część 1. laboratorium). Robot chciał wtedy wykonać ruch w nieskończenie krótkim czasie - ruch niedozwolony i program wyrzucał błąd.
