@@ -12,6 +12,19 @@ Dodatkowe założenia:
 Świat został stworzony poprzez edycję istniejącego już świata `cabinet.world`. Została z niego usunięta szafka, dodano słoik i nieznacznie zmieniono położenie stołu i półki na książki. Zapisano go pod nazwą `tables.world`. Przed rozpoczęciem pracy nad projektem stworzono mapy (korzystając ze skryptu z Laboratorium 1. cz. 2 - `lab1_2.py`) - `tables.ot` i `tables.bt`, które będą wykorzystywane przez planer.
 ## Stworzona mapa
 ![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Proj1_rviz.JPG)
+
+### Uruchomienie 
+* `roscore`
+* `roslaunch stero_velma velma_system_stero.launch` world_name:=worlds/tables.world
+* `roslaunch velma_ros_plugin velma_planner.launch` - uruchomienie wtyczki planera
+* `rosrun octomap_server octomap_server_node tables_map.ot` - wczytanie mapy
+* `roslaunch stero_velma proj1_utils.launch` - publikowanie koniecznych _Tf_
+* `rosrun velma_task_cs_ros_interface initialize_robot`
+<br/> Należy odczekać aż powyższy program zostanie zrealizowany, zanim przejdzie się do kolejnego punktu.
+* `rosrun stero_velma proj1.py`
+
+Dodatkowo w celu wizualizacji w _RVIZ_:
+* `rosrun rcprg_ros_utils run_rviz.sh`
 ### Algorytm realizowany w programie:
 Algorytm w całości realizowany jest w programie napisanym w skrypcie: `proj1.py`.
 1. Inicjalizacja interfejsu _Velmy_
