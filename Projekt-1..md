@@ -91,7 +91,9 @@ def calculate_tf_dest(Tf_object, correction):
     tf_diff.vel[1] -= TOOL_DIST*math.sin(alpha)
     return PyKDL.Frame(PyKDL.Rotation.RPY(0.0, 0.0, alpha), tool_tf.p+tf_diff.vel+correction)
 ```
-
+## Reakcja na błędy
+* Kiedu nie uda się złapać obiektu - zatrzymuje się, kończy działanie programu i zwraca błąd.
+* Kiedy nie uda się zaplanować trajektorii (`jnt_imp`) - ponawia próbę planowania 15 razy. Gdy to nie przyniesie efektu - kończy działanie programu i zwraca błąd.
 ## Trudności napotkane podczas realizacji projektu:
 ![](https://github.com/PW-EITI-STERO-19Z/velma_STERO-19Z-Szczepanik-Hanas/blob/master/Przewrocony_sloik.JPG)
 Robot nie zmieniał trybu pracy z `jnt_imp` na `cart_imp` - wynikało to z błędnie dobranej pozycji startowej robota - jedna z nastaw stawu była zbyt bliska wartości granicznej i zmiana trybu powodowała przejście robota do stanu idle. Problem rozwiązano, korygując pozycję startową tak, aby wartości nastaw były oddalone od wartości granicznych.
