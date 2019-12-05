@@ -15,7 +15,7 @@ Dodatkowe założenia:
 
 ### Uruchomienie 
 * `roscore`
-* `roslaunch stero_velma velma_system_stero.launch` world_name:=worlds/tables.world
+* `roslaunch stero_velma velma_system_stero.launch world_name:=worlds/tables.world`
 * `roslaunch velma_ros_plugin velma_planner.launch` - uruchomienie wtyczki planera
 * `rosrun octomap_server octomap_server_node tables_map.ot` - wczytanie mapy
 * `roslaunch stero_velma proj1_utils.launch` - publikowanie koniecznych _Tf_
