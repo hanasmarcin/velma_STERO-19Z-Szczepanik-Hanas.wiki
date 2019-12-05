@@ -19,7 +19,7 @@ Dodatkowe założenia:
 * `roslaunch velma_ros_plugin velma_planner.launch` - uruchomienie wtyczki planera
 * `rosrun octomap_server octomap_server_node tables_map.ot` - wczytanie mapy
 * `roslaunch stero_velma proj1_utils.launch` - publikowanie koniecznych _Tf_
-* `rosrun velma_task_cs_ros_interface initialize_robot`
+* `rosrun velma_task_cs_ros_interface initialize_robot.py`
 <br/> Należy odczekać aż powyższy program zostanie zrealizowany, zanim przejdzie się do kolejnego punktu.
 * `rosrun stero_velma proj1.py`
 
